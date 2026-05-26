@@ -1,0 +1,47 @@
+export const en = {
+  sidebar: {
+    title: 'RSS English',
+    subtitle: 'Premium Reading',
+    categories: {
+      all: 'All',
+      news: 'News',
+      tech: 'Technology',
+      business: 'Business',
+      science: 'Science',
+    },
+    myBookmarks: 'My Bookmarks',
+    signIn: 'Sign In',
+    signOut: 'Sign Out',
+    feedUpdateInfo: 'RSS feeds update every 30 minutes',
+  },
+  feedCard: {
+    byAuthor: 'By {name}',
+  },
+  articleDetail: {
+    back: 'Back',
+    byAuthor: 'By {name}',
+    readFullArticle: 'Read Full Article',
+  },
+  loginModal: {
+    welcomeBack: 'Welcome Back',
+    createAccount: 'Create Account',
+    signInDescription: 'Sign in to sync your bookmarks',
+    joinDescription: 'Join to save your reading progress',
+    name: 'Name',
+    email: 'Email',
+    password: 'Password',
+    namePlaceholder: 'Your name',
+    emailPlaceholder: 'your@email.com',
+    signIn: 'Sign In',
+    loading: 'Loading...',
+    noAccount: "Don't have an account? Sign up",
+    hasAccount: 'Already have an account? Sign in',
+    authFailed: 'Authentication failed',
+  },
+  page: {
+    latest: 'Latest',
+    premiumSubtitle: 'Premium English reading experience',
+    noArticles: 'No articles found',
+    noArticlesHint: 'RSS feeds will be fetched automatically',
+  },
+}

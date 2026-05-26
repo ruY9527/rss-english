@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  email      String    @unique @db.VarChar(255)
+  password   String?   @db.VarChar(255)
+  name       String    @db.VarChar(255)
+  avatar     String?   @db.VarChar(500)
+  role       String    @default("user") @db.VarChar(20)
+  provider   String?   @default("email") @db.VarChar(20)
+  providerId String?   @unique(map: "uk_provider") @db.VarChar(255)
+  darkMode   Boolean   @default(false) @map("dark_mode")
+  fontSize   String?   @default("medium") @db.VarChar(20)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  bookmarks        Bookmark[]
+  readingHistory   ReadingHistory[]
+  createdSources   RssSource[] @relation("RssSourceCreator")
+  updatedSources   RssSource[] @relation("RssSourceUpdater")
+
+  @@map("users")
+}
+
+model RssSource {
+  id         Int       @id @default(autoincrement())
+  title      String    @db.VarChar(255)
+  url        String    @unique @db.VarChar(500)
+  category   String    @db.VarChar(100)
+  createdBy  Int?      @map("created_by")
+  updatedBy  Int?      @map("updated_by")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  articles   Article[]
+
+  creator    User? @relation("RssSourceCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  updater    User? @relation("RssSourceUpdater", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@map("rss_sources")
+}
+
+model Article {
+  id          Int       @id @default(autoincrement())
+  sourceId    Int       @map("source_id")
+  title       String    @db.VarChar(500)
+  url         String?   @db.VarChar(1000)
+  content     String    @db.Text
+  coverImage  String?   @db.VarChar(500) @map("cover_image")
+  author      String?   @db.VarChar(255)
+  publishedAt DateTime  @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  source          RssSource        @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  bookmarks       Bookmark[]
+  readingHistory  ReadingHistory[]
+
+  @@index([sourceId])
+  @@index([publishedAt])
+  @@map("articles")
+}
+
+model Bookmark {
+  id        Int      @id @default(autoincrement())
+  articleId Int      @map("article_id")
+  userId    Int?     @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  article Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, articleId])
+  @@map("bookmarks")
+}
+
+model ReadingHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  articleId Int      @map("article_id")
+  readAt    DateTime @default(now()) @map("read_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, articleId])
+  @@map("reading_history")
+}
+
+model Dictionary {
+  id          Int      @id @default(autoincrement())
+  word        String   @unique @db.VarChar(255)
+  phonetic    String?  @db.VarChar(255)
+  definition  String?  @db.Text
+  translation String?  @db.Text
+  exchange    String?  @db.Text
+  tag         String?  @db.VarChar(500)
+  bnc         Int?     @default(0)
+  frq         Int?     @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("dictionary")
+}

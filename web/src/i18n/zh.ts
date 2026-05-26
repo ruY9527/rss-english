@@ -1,0 +1,47 @@
+export const zh = {
+  sidebar: {
+    title: 'RSS 英语',
+    subtitle: '精选阅读',
+    categories: {
+      all: '全部',
+      news: '新闻',
+      tech: '科技',
+      business: '商业',
+      science: '科学',
+    },
+    myBookmarks: '我的收藏',
+    signIn: '登录',
+    signOut: '退出登录',
+    feedUpdateInfo: 'RSS 订阅每 30 分钟更新一次',
+  },
+  feedCard: {
+    byAuthor: '{name}',
+  },
+  articleDetail: {
+    back: '返回',
+    byAuthor: '{name}',
+    readFullArticle: '阅读原文',
+  },
+  loginModal: {
+    welcomeBack: '欢迎回来',
+    createAccount: '创建账户',
+    signInDescription: '登录以同步您的收藏',
+    joinDescription: '注册以保存您的阅读进度',
+    name: '姓名',
+    email: '邮箱',
+    password: '密码',
+    namePlaceholder: '请输入姓名',
+    emailPlaceholder: '请输入邮箱',
+    signIn: '登录',
+    loading: '加载中...',
+    noAccount: '没有账户？立即注册',
+    hasAccount: '已有账户？立即登录',
+    authFailed: '认证失败',
+  },
+  page: {
+    latest: '最新',
+    premiumSubtitle: '优质英语阅读体验',
+    noArticles: '未找到文章',
+    noArticlesHint: 'RSS 订阅将自动获取',
+  },
+}
